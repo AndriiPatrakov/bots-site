@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Телеграм-боти під ключ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Створення Telegram-ботів для бізнесу під ключ: запис клієнтів, каталог і оплата, CRM та інтеграції. Від 800 грн, робота по всій Україні.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident small-studio landing for Ukrainian small business owners
+   IDEA the page behaves like a Telegram chat: bubbles, buttons, the blue of the app
+   PICTURE a large phone showing a live bot conversation, switchable by business type
+   COLOUR white ground, ink #0e1e33, Telegram blue #229ed9 field, sun yellow #ffd23f for prices and actions
+   TYPE Onest 800 display + Onest 400/500 text (made for Cyrillic)
+   LAYOUT laptop: title and offer left, phone right inside a blue field; phone: title, phone, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1522);--ink:light-dark(#0e1e33,#eef3f9);--soft:light-dark(#56657a,#a7b4c4);--blue:#229ed9;--blue2:light-dark(#e8f5fc,#11283d);--sun:#ffd23f;--line:light-dark(#dfe7ef,#21364c);--card:light-dark(#ffffff,#102033);--chat:light-dark(#cfe6d4,#0f2232);--me:light-dark(#e1ffc7,#2b5278);--bot:light-dark(#ffffff,#182f45)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(36px,5.2vw,64px);font-weight:800}
+h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;margin-bottom:12px}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+.lead{font-size:18px;color:var(--soft);max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px Onest,system-ui,sans-serif}
+.btn-sun{background:var(--sun);color:#0e1e33}
+.btn-sun:hover{filter:brightness(.95)}
+.btn-line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.logo i{width:32px;height:32px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--soft);font-weight:500}
+.links a:hover{color:var(--ink)}
+.hero{background:var(--blue);color:#fff;margin-top:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+.hero .lead{color:#e3f3fb;margin-top:18px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px;max-width:520px}
+.facts b{display:block;font-size:28px;font-weight:800;white-space:nowrap}
+.facts span{font-size:14px;color:#d6edf9}
+.phone{justify-self:center;width:min(360px,100%);background:#0e1e33;border-radius:44px;padding:12px;box-shadow:0 30px 60px -30px #0008}
+.screen{border-radius:34px;overflow:hidden;background:var(--chat);display:flex;flex-direction:column;height:560px;color:var(--ink)}
+.top{background:var(--card);display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ava{width:38px;height:38px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800;color:#0e1e33}
+.top b{display:block;font-size:15px}
+.top small{color:var(--blue);font-size:13px}
+.msgs{flex:1;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.m{max-width:82%;padding:8px 12px;border-radius:16px;font-size:14.5px;line-height:1.4;animation:pop .35s ease both}
+.m.b{background:var(--bot);align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:var(--me);align-self:flex-end;border-bottom-right-radius:4px}
+.kb{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-self:stretch;animation:pop .35s ease both}
+.kb span{background:color-mix(in srgb,var(--bot) 75%,transparent);text-align:center;padding:8px;border-radius:10px;font-size:13.5px;font-weight:500;color:var(--blue)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.m,.kb{animation:none}}
+.tabs{display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.tabs button{font:500 14px Onest,system-ui,sans-serif;border:0;border-radius:999px;padding:9px 14px;min-height:40px;background:#ffffff26;color:#fff;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#fff;color:#0e1e33}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.case{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:10px}
+.case .ic{width:48px;height:48px;border-radius:14px;background:var(--blue2);display:grid;place-items:center}
+.case p{color:var(--soft)}
+.case ul{margin:4px 0 0;padding-left:18px;color:var(--soft)}
+.alt{background:var(--blue2)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:32px;counter-reset:s}
+.step{position:relative;padding-top:58px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.step p{color:var(--soft);margin-top:6px}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.price{border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;gap:14px;background:var(--card)}
+.price.hot{border:2px solid var(--blue)}
+.price .sum{font-size:40px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.price .sum small{font-size:18px;font-weight:500;color:var(--soft)}
+.price ul{margin:0;padding-left:18px;color:var(--soft);flex:1}
+.price .tag{align-self:flex-start;background:var(--sun);color:#0e1e33;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px}
+.extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.extra div{border-radius:16px;background:var(--blue2);padding:16px}
+.extra b{display:block;font-size:20px;white-space:nowrap}
+.extra span{font-size:14px;color:var(--soft)}
+.note{margin-top:16px;font-size:14px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{color:var(--soft);margin-top:8px}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+label{font-weight:500;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px Onest,system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue)}
+.ok{background:var(--blue2);border-radius:14px;padding:14px;font-size:15px}
+.ok pre{white-space:pre-wrap;font:14px/1.5 Onest,system-ui,sans-serif;margin:8px 0}
+.cta{background:#0e1e33;color:#fff;text-align:left}
+.cta .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cta p{color:#b9c8d8;margin-top:8px}
+footer{padding-block:28px;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.grid3,.prices{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps,.extra{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.grid3,.prices,.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}.screen{height:500px}.facts b{font-size:22px}}
+</style>
+</head>
+<body>
+
+<nav class="band" style="padding-block:10px">
+  <div class="wrap">
+    <a class="logo" href="#top"><i><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#fff" d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5Z"/></svg></i>Боти під ключ</a>
+    <div class="links"><a href="#cases">Що вміють</a><a href="#steps">Як працюю</a><a href="#prices">Ціни</a><a href="#faq">Питання</a></div>
+    <a class="btn btn-sun" href="#brief" style="min-height:40px;padding:0 16px">Обговорити бота</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Telegram-бот, який приймає замовлення замість вас</h1>
+      <p class="lead">Запис клієнтів, каталог з оплатою, розсилки та заявки в одному чаті. Роблю під ключ для малого бізнесу по всій Україні: від ідеї до запуску за 3–14 днів.</p>
+      <div class="acts">
+        <a class="btn btn-sun" href="#brief">Отримати розрахунок</a>
+        <a class="btn btn-line" href="#prices">Дивитися ціни</a>
+      </div>
+      <div class="facts">
+        <div><b>від 800 ₴</b><span>простий бот</span></div>
+        <div><b>3–14 днів</b><span>до запуску</span></div>
+        <div><b>24/7</b><span>бот не спить</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="phone"><div class="screen">
+        <div class="top"><div class="ava" id="ava">К</div><div><b id="bname">Кава на Подолі</b><small>бот</small></div></div>
+        <div class="msgs" id="msgs"></div>
+      </div></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Приклад бота"></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="cases">
+  <div class="wrap">
+    <h2>Що може ваш бот</h2>
+    <p class="lead">Типові рішення, які я збираю для клієнтів. Кожне налаштовується під ваш бізнес.</p>
+    <div class="grid3" id="caselist"></div>
+  </div>
+</section>
+
+<section class="band alt" id="steps">
+  <div class="wrap">
+    <h2>Як ми працюємо</h2>
+    <div class="steps">
+      <div class="step"><h3>Обговорюємо задачу</h3><p>Ви розповідаєте, що має робити бот. Я пропоную сценарій і точну ціну. Безкоштовно.</p></div>
+      <div class="step"><h3>Передоплата 50%</h3><p>Фіксуємо обсяг робіт і строки. Оплата на рахунок ФОП, з документами.</p></div>
+      <div class="step"><h3>Розробка і тест</h3><p>Показую бота по ходу роботи. Ви тестуєте в Telegram і даєте правки.</p></div>
+      <div class="step"><h3>Запуск і підтримка</h3><p>Розміщую на сервері, навчаю вас ним керувати. 14 днів безкоштовних виправлень.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices">
+  <div class="wrap">
+    <h2>Ціни</h2>
+    <p class="lead">Точна сума залежить від сценарію. Назву її після короткої розмови, до початку роботи.</p>
+    <div class="prices">
+      <div class="price"><h3>Простий бот</h3><div class="sum"><small>від </small>800 ₴</div><ul><li>Меню з кнопками та відповіді на питання</li><li>Прийом заявок, вони приходять вам у Telegram</li><li>Контакти, адреса, графік роботи</li></ul><a class="btn btn-line" href="#brief">Замовити</a></div>
+      <div class="price hot"><span class="tag">Найчастіше замовляють</span><h3>Бот з оплатою та каталогом</h3><div class="sum"><small>від </small>2500 ₴</div><ul><li>Каталог товарів або послуг з фото</li><li>Кошик і онлайн-оплата</li><li>База клієнтів і замовлень</li><li>Розсилки по клієнтах</li></ul><a class="btn btn-sun" href="#brief">Замовити</a></div>
+      <div class="price"><h3>Складний бот</h3><div class="sum"><small>від </small>5000 ₴</div><ul><li>Власна CRM та адмін-панель</li><li>Інтеграції: Google Таблиці, сайт, Нова Пошта, платіжні системи</li><li>Ролі для працівників і звіти</li></ul><a class="btn btn-line" href="#brief">Замовити</a></div>
+    </div>
+    <div class="extra">
+      <div><b>від 1500 ₴</b><span>сайт-візитка</span></div>
+      <div><b>від 3000 ₴</b><span>лендинг</span></div>
+      <div><b>від 5000 ₴</b><span>багатосторінковий сайт</span></div>
+      <div><b>від 3500 ₴</b><span>пакет сайт + бот</span></div>
+    </div>
+    <p class="note">Хостинг бота зазвичай коштує 0–200 ₴ на місяць, підкажу найдешевший варіант.</p>
+  </div>
+</section>
+
+<section class="band alt" id="faq">
+  <div class="wrap two">
+    <div>
+      <h2>Часті питання</h2>
+      <details open><summary>Мені потрібно щось розуміти в програмуванні?</summary><p>Ні. Ви керуєте ботом прямо в Telegram: змінюєте ціни, дивитеся замовлення, робите розсилки. Я покажу, як це робити.</p></details>
+      <details><summary>Скільки часу займає розробка?</summary><p>Простий бот готовий за 2–3 дні, бот з каталогом і оплатою за 5–7 днів, складні проєкти від 2 тижнів.</p></details>
+      <details><summary>Бот буде моїм?</summary><p>Так. Бот реєструється на ваш акаунт Telegram, код і доступи передаю вам після оплати.</p></details>
+      <details><summary>Як підключити оплату?</summary><p>Через LiqPay, WayForPay, Monobank або інші сервіси, які працюють з ФОП. Допоможу з налаштуванням.</p></details>
+      <details><summary>А якщо щось зламається?</summary><p>Перші 14 днів після запуску виправляю безкоштовно. Далі можна домовитись про підтримку.</p></details>
+    </div>
+    <div id="brief">
+      <h2>Розкажіть про задачу</h2>
+      <p class="lead" style="margin-bottom:20px">Заповніть три поля. Я відповім протягом дня з ідеями та ціною.</p>
+      <form id="f">
+        <label for="biz">Ваш бізнес<input id="biz" required placeholder="Наприклад: салон краси у Львові"></label>
+        <label for="type">Що потрібно<select id="type"><option>Простий бот, заявки та відповіді</option><option>Бот з каталогом та оплатою</option><option>Запис клієнтів на послуги</option><option>CRM, адмін-панель, інтеграції</option><option>Сайт або пакет сайт + бот</option><option>Ще не знаю, потрібна порада</option></select></label>
+        <label for="what">Що має робити бот<textarea id="what" rows="3" placeholder="Коротко, своїми словами"></textarea></label>
+        <label for="cont">Як з вами зв'язатися<input id="cont" required placeholder="Telegram або телефон"></label>
+        <button class="btn btn-sun" type="submit" style="justify-self:start">Надіслати в Telegram</button>
+        <div class="ok" id="ok" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <div><h2 style="color:#fff">Почнемо з безкоштовної консультації</h2><p>Напишіть мені в Telegram, і за 15 хвилин зрозуміємо, який бот вам потрібен.</p></div>
+    <a class="btn btn-sun" id="tg2" href="#">Написати в Telegram</a>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Розробка Telegram-ботів і сайтів · ФОП, працюю офіційно</span>
+    <span>Telegram: <a id="tg3" href="#"></a></span>
+  </div>
+</footer>
+
+<script>
+{
+const TG='rgnrk18';
+const tgUrl='https://t.me/'+TG;
+for(const id of ['tg2','tg3']){const a=document.getElementById(id);a.href=tgUrl;if(id==='tg3')a.textContent='@'+TG}
+const demos=[
+ {k:'Кав’ярня',n:'Кава на Подолі',a:'К',s:[['b','Привіт! Що замовимо сьогодні? ☕'],['kb',['Меню','Мої бонуси','Адреса','Акції']],['u','Меню'],['b','Капучино 0,3 л — 65 ₴\nЛате 0,4 л — 75 ₴\nКруасан — 55 ₴'],['u','Лате і круасан, заберу о 9:30'],['b','Готово! Замовлення №214 на 130 ₴. Оплатити зараз?'],['kb',['Оплатити карткою','Оплачу на місці']]]},
+ {k:'Салон краси',n:'Beauty Room',a:'B',s:[['b','Вітаємо! Оберіть послугу 💅'],['kb',['Манікюр','Стрижка','Брови','Ціни']],['u','Манікюр'],['b','Вільні вікна на завтра:\n10:00 · 13:30 · 17:00'],['u','13:30'],['b','Записали вас на 13:30 до майстра Олени. Нагадаю за 2 години 🔔']]},
+ {k:'Магазин',n:'Shop UA',a:'S',s:[['b','Каталог оновлено! Що шукаєте?'],['kb',['Худі','Футболки','Кошик','Доставка']],['u','Худі'],['b','Худі oversize, чорне — 1190 ₴\nРозміри: S · M · L'],['u','M, Нова Пошта Київ №12'],['b','Додано в кошик. Разом 1190 ₴, доставка 1–2 дні. Оформлюємо?'],['kb',['Оплатити','Змінити']]]},
+ {k:'Послуги',n:'Майстер на годину',a:'М',s:[['b','Добрий день! Опишіть, що потрібно зробити 🛠'],['u','Повісити полиці і замінити змішувач'],['b','Прийнято! Залиште номер телефону, майстер передзвонить за 15 хв.'],['u','+380 67 000 00 00'],['b','Дякую! Заявка №58 передана майстру ✅']]}
+];
+const msgs=document.getElementById('msgs'),tabs=document.getElementById('tabs');
+let timer=null,cur=0;
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]).replace(/\n/g,'<br>');
+const node=x=>x[0]==='kb'?`<div class="kb">${x[1].map(b=>`<span>${esc(b)}</span>`).join('')}</div>`:`<div class="m ${x[0]}">${esc(x[1])}</div>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(i){
+ cur=i;clearTimeout(timer);const d=demos[i];
+ document.getElementById('bname').textContent=d.n;document.getElementById('ava').textContent=d.a;
+ tabs.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ msgs.innerHTML='';
+ if(reduce){msgs.innerHTML=d.s.map(node).join('');return}
+ let n=0;const step=()=>{if(n<d.s.length){msgs.insertAdjacentHTML('beforeend',node(d.s[n++]));timer=setTimeout(step,900)}else{timer=setTimeout(()=>play((cur+1)%demos.length),4000)}};
+ step();
+}
+tabs.innerHTML=demos.map((d,i)=>`<button type="button" aria-pressed="false">${esc(d.k)}</button>`).join('');
+tabs.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>play(i));
+play(0);
+
+const ico=p=>`<div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#229ed9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></div>`;
+const cases=[
+ {t:'Запис клієнтів',d:'Для салонів, барберів, лікарів, репетиторів.',l:['Вільні вікна в реальному часі','Нагадування клієнтам','Графік майстрів'],i:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>'},
+ {t:'Магазин у Telegram',d:'Для одягу, косметики, подарунків, їжі.',l:['Каталог з фото і цінами','Кошик і онлайн-оплата','Доставка Новою Поштою'],i:'<path d="M5 7h14l-1.5 10h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/>'},
+ {t:'Заявки і ліди',d:'Для будівельників, ремонту, юристів, сервісів.',l:['Анкета для клієнта','Заявка одразу приходить вам','Збір контактів у таблицю'],i:'<path d="M4 4h16v12H8l-4 4z"/>'},
+ {t:'Доставка їжі',d:'Для кафе, піцерій, кондитерських.',l:['Меню з категоріями','Вибір часу і адреси','Сповіщення кухні'],i:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M12 3v4M8 5v2M16 5v2"/>'},
+ {t:'Розсилки і бонуси',d:'Щоб клієнти поверталися.',l:['Акції всім клієнтам за раз','Бонусні бали','Промокоди'],i:'<path d="M3 11l18-7-7 18-2-8z"/>'},
+ {t:'CRM і адмін-панель',d:'Коли замовлень багато.',l:['Статуси замовлень','Звіти по продажах','Доступ для працівників'],i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'}
+];
+document.getElementById('caselist').innerHTML=cases.map(c=>`<div class="case">${ico(c.i)}<h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><ul>${c.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+document.getElementById('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=id=>document.getElementById(id).value.trim();
+ const text=`Привіт! Хочу бота.\nБізнес: ${v('biz')}\nПотрібно: ${v('type')}\nЗадача: ${v('what')||'—'}\nКонтакт: ${v('cont')}`;
+ const ok=document.getElementById('ok');ok.hidden=false;
+ ok.innerHTML=`Ваш запит готовий. Скопіюйте його і надішліть мені в Telegram <a href="${tgUrl}"><b>@${esc(TG)}</b></a>:<pre>${esc(text).replace(/<br>/g,'\n')}</pre><button type="button" class="btn btn-line" id="cp" style="min-height:40px">Скопіювати</button>`;
+ document.getElementById('cp').onclick=async ev=>{try{await navigator.clipboard.writeText(text);ev.target.textContent='Скопійовано'}catch{ev.target.textContent='Виділіть текст вручну'}};
+});
+}
+</script>
+</body>
+</html>
